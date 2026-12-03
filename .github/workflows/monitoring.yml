@@ -60,7 +60,7 @@ jobs:
           echo "Проверка условия алерта: CPU ($CPU_INT%) > 80%..."
           
           # Проверка условия через awk (работает с дробными числами)
-          IS_ALERT=$(awk -v cpu="$CPU_INT" 'BEGIN {print (cpu > 80) ? 1 : 0}')
+          IS_ALERT=$(awk -v cpu="$CPU_INT" 'BEGIN {print (cpu > 1) ? 1 : 0}')
           
           if [ "$IS_ALERT" -eq 1 ]; then
             echo "::error::🚨 ALERT! Высокая загрузка CPU: ${CPU_INT}% (Порог: 80%)"
